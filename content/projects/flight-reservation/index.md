@@ -9,8 +9,9 @@ tech:
   - Spring Data JPA
   - MySQL
   - Thymeleaf
-  - iText PDF
+  - Flyway
+  - Docker
 showInProjects: true
 ---
 
-Flight search and booking app that emails passengers a PDF itinerary, with a check-in REST API limited to admins. Browser forms use CSRF-protected sessions, the API uses HTTP Basic, roles can't be set from the sign-up form, and a booking still succeeds when the email fails. 10 tests run in GitHub Actions.
+Flight search and booking app with an admin-only check-in API. A seat is taken with one conditional database update, so 10 simultaneous bookings for 3 seats give exactly 3; a one-time booking token stops a double click from booking twice, and the PDF itinerary is emailed in the background after the booking commits. Flyway migrations, health checks and Docker Compose included, with 17 tests in GitHub Actions.
