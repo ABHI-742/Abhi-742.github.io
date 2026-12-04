@@ -8,10 +8,10 @@ tech:
   - Spring Security
   - Spring Data JPA
   - MySQL
-  - Thymeleaf
   - Flyway
+  - Prometheus
   - Docker
 showInProjects: true
 ---
 
-Flight search and booking app with an admin-only check-in API. A seat is taken with one conditional database update, so 10 simultaneous bookings for 3 seats give exactly 3; a one-time booking token stops a double click from booking twice, and the PDF itinerary is emailed in the background after the booking commits. Flyway migrations, health checks and Docker Compose included, with 17 tests in GitHub Actions.
+Flight search and booking app with an admin-only check-in API. A seat is taken with one conditional database update, so 10 simultaneous bookings for 3 seats give exactly 3; a one-time booking token stops a double click from booking twice, and a transactional outbox with backoff retries means no booking's PDF itinerary email is silently lost. Prometheus metrics, a Grafana dashboard and request IDs; a k6 load test booked 1,718 seats with 0 errors and no overselling. 22 tests in GitHub Actions.
