@@ -12,4 +12,4 @@ tech:
 showInProjects: true
 ---
 
-REST backend for residential-community visitor tracking with Admin, Gatekeeper, and Resident roles. Uses Spring Security with Redis-backed sessions, paginated visit history, request validation with centralized error handling, a scheduled job that expires stale visits, and Swagger/OpenAPI docs.
+REST backend for gated communities: gatekeepers register visits, residents approve them, and the gate records entry and exit. Each role is limited to its own endpoints and residents can act only on their own flat's visits. Unanswered visits expire on a schedule, photo uploads are checked by content rather than file name, and 9 tests run in GitHub Actions.

@@ -13,4 +13,4 @@ tech:
 showInProjects: true
 ---
 
-Spring Boot web app for searching flights, registering and logging in users, and booking reservations, secured with Spring Security role-based access. Generates a PDF itinerary with iText and emails it to the passenger, and exposes REST endpoints for check-in updates.
+Flight search and booking app that emails passengers a PDF itinerary, with a check-in REST API limited to admins. Browser forms use CSRF-protected sessions, the API uses HTTP Basic, roles can't be set from the sign-up form, and a booking still succeeds when the email fails. 10 tests run in GitHub Actions.
